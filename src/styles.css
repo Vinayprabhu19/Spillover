@@ -1,0 +1,241 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* Header offset */
+body::before {
+  content: "";
+  display: block;
+  height: 64px;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 96px; /* taller for title */
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-center.vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-logo {
+  width: 150px;
+  margin-top: 10px;           /* pushes it down */
+  margin-bottom: 10px;
+}
+
+/* H1 title */
+.site-title {
+  margin-top: 80px !important;
+  font-size: 50px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-align: center;
+
+  /* subtle emphasis */
+  background: linear-gradient(180deg, #ffffff, #cfcfcf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* Story layout */
+.story {
+  max-width: 1100px;
+  margin: auto;
+  padding: 140px 20px;
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  min-height: 120vh;
+}
+
+.stickyVisual {
+  position: sticky;
+  top: 120px;
+  align-self: flex-start;
+}
+
+  .stack {
+    list-style: none;      /* remove bullets */
+    padding: 10px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack li {
+  margin-bottom: 20px;
+  }
+
+  .stack li:last-child {
+    margin-bottom: 0;
+  }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 32px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (min-width: 768px) {
+  .st-desktop{
+  visibility: visible;
+}
+.st-mobile{
+  visibility: hidden;
+}
+}
+/* ---------- MOBILE LAYOUT ---------- */
+@media (max-width: 768px) {
+    .header-logo {
+  width: 100px;
+}
+.site-title {
+  margin-top: 30px !important;
+  font-size: 30px;
+  font-family: sans-serif;
+}
+.st-desktop{
+  visibility: hidden;
+}
+.st-mobile{
+  visibility: visible;
+}
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: auto;
+  }
+
+    .stickyVisual {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+  }
+
+  .final-scene {
+    min-height: auto;
+    padding-bottom: 80px;
+  }
+
+  .finalContent {
+    align-items: center;
+    text-align: center;
+  }
+
+  .stickyVisual > * {
+    width: 100%;
+    max-width: 320px;       /* keeps image elegant */
+  }
+
+
+
+  .story {
+    padding: 100px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .media-placeholder {
+    height: 260px;
+  }
+}
+
+/* ================= MOBILE CLEAN FLOW FIX ================= */
+@media (max-width: 768px) {
+
+  /* Remove forced heights */
+  .scene,
+  .final-scene {
+    min-height: auto !important;
+  }
+
+  /* Reduce section padding */
+  .story {
+    padding: 60px 16px !important;
+  }
+
+  /* Disable sticky completely */
+  .stickyVisual {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    margin-bottom: 24px;
+  }
+
+  /* Center media nicely */
+  .stickyVisual > * {
+    margin: 0 auto;
+    max-width: 320px;
+  }
+
+  /* Remove large text gaps */
+
+  /* Final CTA spacing */
+  .finalContent {
+    margin-top: 16px;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Prevent extra space at bottom */
+  .final-scene {
+    padding-bottom: 60px !important;
+  }
+}
+
+
+/* ---------- FINAL PURCHASE SCENE (DESKTOP) ---------- */
+.final-scene {
+  min-height: 100vh;       /* fill viewport */
+  padding-bottom: 120px;  /* breathing space */
+}
+
+.final-scene .stickyVisual {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.finalContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 420px;
+}
