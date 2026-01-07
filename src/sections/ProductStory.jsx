@@ -1,31 +1,106 @@
+import { useEffect, useRef } from "react";
 import Reveal from "../components/Reveal";
 import MediaPlaceholder from "../components/MediaPlaceholder";
 
 export default function ProductStory() {
+  const trackRef = useRef(null);
+
+    useEffect(() => {
+      const carousel = trackRef.current;
+      if (!carousel) return;
+
+      let index = 0;
+
+      const start = () => {
+        const slideWidth = carousel.clientWidth;
+        const totalSlides = carousel.scrollWidth / slideWidth;
+
+        if (totalSlides <= 1) return;
+
+        const interval = setInterval(() => {
+          index = (index + 1) % totalSlides;
+
+          carousel.scrollTo({
+            left: index * slideWidth,
+            behavior: "smooth",
+          });
+        }, 3000);
+
+        return interval;
+      };
+
+      // ⏳ Wait for images to load
+      const images = carousel.querySelectorAll("img");
+      let loaded = 0;
+
+      images.forEach(img => {
+        if (img.complete) {
+          loaded++;
+        } else {
+          img.onload = () => {
+            loaded++;
+            if (loaded === images.length) {
+              intervalId = start();
+            }
+          };
+        }
+      });
+
+      let intervalId;
+      if (loaded === images.length) {
+        intervalId = start();
+      }
+
+      return () => intervalId && clearInterval(intervalId);
+    }, []);
+
+
   return (
     <>
       {/* SCENE 1 — FULL SLAB */}
       <section className="story scene">
         <div className="stickyVisual">
-          <MediaPlaceholder label="Full Acrylic Slab (Front View)" height={420} />
-             <h1 className="site-title st-mobile">Spillover</h1>
+          <div className="carousel frame" ref={trackRef}>
+            <div className="carousel-track">
+              <img src="/imgs/ExtendedArt/Charmander.png" alt="Charmander Extended Art" />
+              <img src="/imgs/ExtendedArt/Charmeleon.png" alt="Charmeleon Extended Art" />
+              <img src="/imgs/ExtendedArt/Charizard.png" alt="Charizard Extended Art" />
+              <img src="/imgs/ExtendedArt/Gloom.png" alt="Gloom Extended Art" />
+              <img src="/imgs/ExtendedArt/Ninetales.png" alt="Ninetales Extended Art" />
+              <img src="/imgs/ExtendedArt/Cleffa.png" alt="Cleffa Extended Art" />
+              <img src="/imgs/ExtendedArt/MewSPC.png" alt="Mew SPC Extended Art" />
+              <img src="/imgs/ExtendedArt/Dragonair.png" alt="Dragonair Extended Art" />
+              <img src="/imgs/ExtendedArt/Machoke.png" alt="Machoke Extended Art" />
+            </div>
+          </div>
+
+          <h1 className="site-title st-mobile" style={{ marginTop: 50 }}>
+            Borderless<br />
+            <span style={{ fontSize: 20 }}>By Magikart</span>
+          </h1>
         </div>
 
         <Reveal>
-        <h1 className="site-title st-desktop">Spillover</h1>
+        <h1 className="site-title st-desktop"><span>Borderless<br></br><span style={{fontSize:30}}>By Magikart</span></span></h1>
+        <div className="maindesc">
           <h2>Beyond the border. Beyond the binder.</h2>
           <p>
             Pokémon cards are timeless collectibles, and the finest ones deserve to be displayed with intention. Extended art frames reimagine Pokémon cards as collectible artprotected, elevated, and made to be displayed.
             <br></br><br></br>From rare pulls to personal favorites, extended art frames transform individual Pokémon cards into gallery-worthy works—where craftsmanship, clarity, and design come together to preserve what matters most.
           </p>
+        </div>
         </Reveal>
       </section>
 
       {/* SCENE 2 — EXPLODED VIEW */}
       <section className="story scene">
         <div className="stickyVisual">
-          <MediaPlaceholder label="Exploded Side View: Slab / Card / Art" height={420} />
-        </div>
+          <img
+        src="/imgs/frame blank.png"
+        alt="Full acrylic slab"
+        style={{ width: "100%", maxWidth: "420px" }}
+        />
+        </div>          
 
       <Reveal>
       <h3>Acrylic Frame Highlights</h3>
@@ -45,12 +120,12 @@ export default function ProductStory() {
       {/* SCENE 3 — EXTENDED ART */}
       <section className="story scene">
         <div className="stickyVisual">
-        <img
-        src="/imgs/side-view.png"
+      <img
+        src="/imgs/Frame back.png"
         alt="Full acrylic slab"
         style={{ width: "100%", maxWidth: "420px" }}
         />
-        </div>
+    </div>
         <Reveal>
         <div class="extended-art">
           <h3>Extended Art Highlights</h3>
@@ -69,16 +144,14 @@ export default function ProductStory() {
 
       {/* SCENE 4 — FINAL PURCHASE (PINNED) */}
     <section className="story scene final-scene">
-    <div className="stickyVisual">
-        <MediaPlaceholder label="Fully Assembled Product" height={420} />
-    </div>
+    
  
     <div className="finalContent">
         <h2>The Complete Display Experience</h2>
         <p>
         A collector-grade presentation that turns your card into a centerpiece.
         </p>
-        <a href="https://yourstore.com" className="btn">
+        <a href="https://magikart.in" className="btn" target="_blank">
         View & Purchase →
         </a>
     </div>
