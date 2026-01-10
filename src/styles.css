@@ -192,6 +192,8 @@ body::before {
   justify-content: center;
 }
 
+
+
 /* ================= DESKTOP / MOBILE VISIBILITY ================= */
 
 @media (min-width: 769px) {

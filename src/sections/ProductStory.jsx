@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Reveal from "../components/Reveal";
 import MediaPlaceholder from "../components/MediaPlaceholder";
+import Header from "../components/Header";
 
 export default function ProductStory() {
   const trackRef = useRef(null);
@@ -57,17 +58,19 @@ export default function ProductStory() {
 
   return (
     <>
-      {/* SCENE 1 — FULL SLAB */}
+      {
+        <Header/>
+        /* SCENE 1 — FULL SLAB */}
       <section className="story scene">
         <div className="stickyVisual">
           <div className="carousel frame" ref={trackRef}>
             <div className="carousel-track">
+              <img src="/imgs/ExtendedArt/Meowth Chinese.png" alt="Cubone Extended Art" />
+              <img src="/imgs/ExtendedArt/Bulba Promo.png" alt="Bulbasaur Extended Art" />
               <img src="/imgs/ExtendedArt/Charmander.png" alt="Charmander Extended Art" />
               <img src="/imgs/ExtendedArt/Charmeleon.png" alt="Charmeleon Extended Art" />
               <img src="/imgs/ExtendedArt/Charizard.png" alt="Charizard Extended Art" />
               <img src="/imgs/ExtendedArt/Gloom.png" alt="Gloom Extended Art" />
-              <img src="/imgs/ExtendedArt/Ninetales.png" alt="Ninetales Extended Art" />
-              <img src="/imgs/ExtendedArt/Cleffa.png" alt="Cleffa Extended Art" />
               <img src="/imgs/ExtendedArt/MewSPC.png" alt="Mew SPC Extended Art" />
               <img src="/imgs/ExtendedArt/Dragonair.png" alt="Dragonair Extended Art" />
               <img src="/imgs/ExtendedArt/Machoke.png" alt="Machoke Extended Art" />
@@ -96,7 +99,7 @@ export default function ProductStory() {
       <section className="story scene">
         <div className="stickyVisual">
           <img
-        src="/imgs/frame blank.png"
+        src="/imgs/frame.png"
         alt="Full acrylic slab"
         style={{ width: "100%", maxWidth: "420px" }}
         />
@@ -148,6 +151,9 @@ export default function ProductStory() {
  
     <div className="finalContent">
         <h2>The Complete Display Experience</h2>
+        <a href="/gallery" className="btn ghost">
+          See Gallery →
+        </a>
         <p>
         A collector-grade presentation that turns your card into a centerpiece.
         </p>
